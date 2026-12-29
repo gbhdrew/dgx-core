@@ -943,6 +943,8 @@ function M.setup()
   vim.keymap.set('n', '<leader>sk', M.go_to_scratch, { silent = true, desc = "dgx: today's scratch note" })
   -- <leader>nf and the other note keys, anywhere
   require('dgx.notes').setup()
+  -- <leader>ca, the calendar as a month grid (lua/dgx/calendar.lua)
+  require('dgx.calendar').setup()
 end
 
 return M
