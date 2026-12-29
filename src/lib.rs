@@ -9,6 +9,7 @@ pub mod done;
 pub mod doc;
 pub mod lines;
 pub mod list;
+pub mod next;
 pub mod planner;
 pub mod prepare;
 pub mod sexp;
