@@ -6,10 +6,15 @@ edition = "2021"
 rust-version = "1.89"
 description = "A plain-text planner: day notes, a synced calendar, repeating items and a log, for the shell and Neovim"
 license = "GPL-3.0-only"
+default-run = "dgx-core"
 
 # No dependencies: a small binary that builds anywhere cargo does (macOS,
 # Linux) and starts in about a millisecond.
 [dependencies]
+
+[[bin]]
+name = "dgx-core"
+path = "src/main.rs"
 
 [profile.release]
 opt-level = 3

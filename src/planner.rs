@@ -4,6 +4,28 @@ use crate::date::{self, Day};
 use std::fmt;
 use std::path::{Path, PathBuf};
 
+/// One planner operation.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Op {
+    /// calendar.dgx <-> the day notes.
+    Sync,
+    /// Make / fill in a day's note, then sync.
+    Prepare(Day),
+    /// "HH:MM TEXT" at the top of today's log.
+    Log(String),
+    /// Past months' calendar items to the archive.
+    Clear,
+    /// An item on a day in calendar.dgx, then sync.
+    Add(Day, String),
+    /// "* [todo] TEXT" in today's note.
+    Todo(String),
+    /// "* [todo] TEXT" at the top of today's note, under done items.
+    TodoNext(String),
+    /// Clear, the first time in a month
+    /// (planner/.cleared-month holds the month it last ran).
+    ClearMonthly,
+}
+
 #[derive(Debug)]
 pub enum Error {
     Io(std::io::Error),
@@ -55,6 +77,19 @@ impl Planner {
 
     pub fn sync_state_file(&self) -> PathBuf {
         self.file(".sync.sexp")
+    }
+
+    pub fn run(&mut self, op: &Op) -> Result<(), Error> {
+        match op {
+            Op::Sync => self.sync(),
+            Op::Prepare(d) => self.prepare(*d),
+            Op::Log(text) => self.log(text),
+            Op::Clear => self.clear_past_months().map(|_| ()),
+            Op::Add(d, text) => self.add_to_calendar(*d, text).map(|_| ()),
+            Op::Todo(text) => self.add_todo(text).map(|_| ()),
+            Op::TodoNext(text) => self.add_todo_next(text).map(|_| ()),
+            Op::ClearMonthly => self.maybe_clear_past_months().map(|_| ()),
+        }
     }
 
     /// Waits for, then holds, the planner's lock until the file is dropped.
