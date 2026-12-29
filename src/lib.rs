@@ -6,3 +6,4 @@ pub mod doc;
 pub mod lines;
 pub mod sexp;
 pub mod totals;
+pub mod when;
