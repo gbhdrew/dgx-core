@@ -4,6 +4,7 @@
 pub mod date;
 pub mod doc;
 pub mod lines;
+pub mod planner;
 pub mod sexp;
 pub mod totals;
 pub mod when;
