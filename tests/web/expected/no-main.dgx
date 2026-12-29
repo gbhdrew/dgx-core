@@ -1,0 +1,13 @@
+plain.example
+https://plain.example/dir/page.html
+saved 2026-12-19
+--
+Plain body text without paragraphs, spans and an relative link[^1].
+
+Second div.
+
+--
+* links
+
+[^1] relative link
+https://plain.example/dir/other.html

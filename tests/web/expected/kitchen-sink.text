@@ -1,0 +1,54 @@
+1The main heading
+
+First paragraph with bold, italic and a relative link[^1], an absolute one[^2] and an anchor.
+
+The same relative link[^1] again, and this page itself.
+
+A link that opens elsewhere[^3] and one with a label[^4].
+
+Entities: <tag> "quoted" 'single' café é ☺ … nbsp &unknown; 5 × 3 → done.
+
+Line one
+line two
+line three with spaces.
+
+Email me @ the office, or meet @dec 19 at noon.
+
+2A list
+
+- First item
+
+- Second item with a link[^5]
+
+- * starts like a bullet
+
+- -- starts like a break
+
+3Code
+
+fn main() {
+    println!("hi & bye");
+}
+* not a bullet
+
+4Deep heading
+
+5Card title
+
+Card body text.[^6]
+
+A quote that is quite long and goes on and on, well past the hundred column limit that wrapping uses, so that it has to be broken into two or more lines when saved.
+
+Name
+
+Value
+
+Averyveryverylongwordwithoutanyspacesthatgoesonfarpastthehundredcolumnwrappinglimitandcannotbebrokenatall ok.
+
+Last paragraph.
+1https://example.com/docs/introrelative link
+2https://other.example.org/page?a=1&b=2absolute one
+3https://news.example.net/xopens elsewhere
+4https://a.example/ylabel
+5https://example.com/item/2a link
+6https://example.com/cards/1Card title Card body text.

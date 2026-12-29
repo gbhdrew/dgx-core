@@ -15,4 +15,5 @@ pub mod prepare;
 pub mod sexp;
 pub mod sync;
 pub mod totals;
+pub mod web;
 pub mod when;
