@@ -1,0 +1,1 @@
+(("gpgk" :STATE "todo" :TEXT "call the bank" :TIME NIL :DATE 46375 :NOTE NIL) ("ptfx" :STATE NIL :TEXT "trip" :TIME NIL :DATE 46377 :NOTE NIL) ("ok1g" :NOTE 46373 :STATE "todo" :TEXT "pay rent" :TIME NIL :DATE 46373) ("zocr" :NOTE 46373 :STATE NIL :TEXT "gym +1w" :TIME NIL :DATE 46373))

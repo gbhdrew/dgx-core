@@ -1,0 +1,3 @@
+today "2026-12-19"
+done "days/2026-12-19.dgx" "dishes"
+done "days/2026-12-19.dgx" "nested step"

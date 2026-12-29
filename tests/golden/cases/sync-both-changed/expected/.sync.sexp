@@ -1,0 +1,1 @@
+(("uxav" :NOTE 46373 :STATE "done" :TEXT "dentist (dr smith)" :TIME "15:00" :DATE 46373) ("xdjb" :STATE "todo" :TEXT "call the bank" :TIME NIL :DATE 46375 :NOTE NIL) ("s6e2" :STATE NIL :TEXT "trip" :TIME NIL :DATE 46377 :NOTE NIL) ("u47g" :NOTE 46373 :STATE "todo" :TEXT "pay rent" :TIME NIL :DATE 46373) ("95mm" :NOTE 46373 :STATE NIL :TEXT "gym +1w" :TIME NIL :DATE 46373))

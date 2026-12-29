@@ -1,0 +1,1 @@
+(("ptdc" :NOTE 46373 :STATE NIL :TEXT "dentist" :TIME "16:30" :DATE 46373) ("xtb6" :STATE "todo" :TEXT "call the bank" :TIME NIL :DATE 46375 :NOTE NIL) ("rs9c" :STATE NIL :TEXT "trip" :TIME NIL :DATE 46377 :NOTE NIL) ("mevf" :NOTE 46373 :STATE "todo" :TEXT "pay rent" :TIME NIL :DATE 46373) ("6d4q" :NOTE 46373 :STATE NIL :TEXT "gym +1w" :TIME NIL :DATE 46373))
