@@ -7,6 +7,7 @@ pub mod clear;
 pub mod date;
 pub mod done;
 pub mod doc;
+pub mod gate;
 pub mod lines;
 pub mod list;
 pub mod next;
