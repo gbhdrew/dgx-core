@@ -1,0 +1,72 @@
+#!/bin/sh
+# dgx: the planner and notes, from the shell.
+#
+#   dgx                  today's note, made and filled in, in Neovim
+#   dgx <name>           the note <name>, made when there's none
+#   dgx f                find a note (or type a new name)
+#   dgx p                open a saved web page
+#   dgx cal              the calendar file
+#   dgx list             today's open todos
+#   dgx add [text]       a todo in today's note
+#   dgx add next [text]  the same, at the top of today's items
+#   dgx next [text]      move today's todo containing the text to the top
+#   dgx done [text]      tick today's todo containing the text
+#   dgx log [text]       "14:32 text" at the top of today's log
+#   dgx save [url]       save a web page's text to saved/
+#
+# Without the text, add, log and save ask for it, and next and done show a
+# list to pick from. A note named like a command: open it with dgx f.
+# Notes are in $DGX_ROOT (~/dgx by default).
+set -eu
+
+DGX_ROOT=${DGX_ROOT:-$HOME/dgx}
+export DGX_ROOT
+
+ask() { # PROMPT TEXT...: the text, asked for when there's none
+  prompt=$1
+  shift
+  text=$*
+  if [ -z "$text" ]; then
+    printf '%s: ' "$prompt" >&2
+    IFS= read -r text || exit 1
+  fi
+}
+
+case ${1-} in
+  -h|--help|help)
+    # the comment at the top
+    sed -n '/^set -eu/q;2,$s/^# \{0,1\}//p' "$0"
+    ;;
+  '')
+    # past calendar items are archived the first time in a month
+    status=0
+    dgx-core clear monthly && dgx-core prepare || status=$?
+    if [ "$status" -ne 0 ]; then
+      echo "dgx: opening today's note as it is, not filled in" >&2
+      sleep 1
+    fi
+    exec nvim "$DGX_ROOT/planner/days/$(date +%Y-%m-%d).dgx"
+    ;;
+  f) exec nvim -c "lua require('dgx.notes').start('find')" ;;
+  p) exec nvim -c "lua require('dgx.notes').start('saved')" ;;
+  cal)
+    dgx-core clear monthly || true
+    exec nvim "$DGX_ROOT/planner/calendar.dgx"
+    ;;
+  save) shift; ask 'Save the page at' "$@"; exec dgx-core save "$text" ;;
+  log) shift; ask Log "$@"; exec dgx-core log "$text" ;;
+  add)
+    shift
+    command=todo
+    if [ "${1-}" = next ]; then command=todo-next; shift; fi
+    ask Todo "$@"
+    exec dgx-core "$command" "$text"
+    ;;
+  list|done|next) exec dgx-core "$@" ;;
+  *)
+    # the name goes through the environment: no quoting to get wrong
+    DGX_NOTE=$*
+    export DGX_NOTE
+    exec nvim -c "lua require('dgx').open_note(os.getenv('DGX_NOTE'))"
+    ;;
+esac

@@ -1,0 +1,8 @@
+#!/bin/sh
+# scratch: today's scratch note, scratch/YYYY-MM-DD.dgx, in Neovim. It
+# starts blank and is only written once you type in it.
+set -eu
+case ${1-} in
+  -h|--help|help) sed -n '/^set -eu/q;2,$s/^# \{0,1\}//p' "$0" ;;
+  *) exec nvim -c "lua require('dgx').go_to_scratch()" ;;
+esac
