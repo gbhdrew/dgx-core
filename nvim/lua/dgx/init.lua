@@ -13,6 +13,8 @@
 --   ("-- / 2h55m", "-- / 1h20m left")
 -- - saving calendar.dgx or a day note runs the calendar sync
 --
+-- README.md lists the keys. Other parts: notes.lua (finding, linking and
+-- saving notes), calendar.lua (the month grid), autosave.lua.
 
 local M = {}
 
@@ -945,6 +947,8 @@ function M.setup()
   require('dgx.notes').setup()
   -- <leader>ca, the calendar as a month grid (lua/dgx/calendar.lua)
   require('dgx.calendar').setup()
+  -- the notes saved on their own (lua/dgx/autosave.lua)
+  require('dgx.autosave').setup()
 end
 
 return M
