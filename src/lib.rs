@@ -2,4 +2,5 @@
 //! items and a log, kept in step with each other. See README.md.
 
 pub mod date;
+pub mod doc;
 pub mod sexp;
