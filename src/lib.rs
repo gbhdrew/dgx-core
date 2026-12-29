@@ -1,0 +1,4 @@
+//! dgx-core: a plain-text planner. A calendar, a note per day, repeating
+//! items and a log, kept in step with each other. See README.md.
+
+pub mod date;

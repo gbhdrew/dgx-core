@@ -1,0 +1,19 @@
+[package]
+name = "dgx-core"
+version = "0.1.0"
+edition = "2021"
+# File::lock
+rust-version = "1.89"
+description = "A plain-text planner: day notes, a synced calendar, repeating items and a log, for the shell and Neovim"
+license = "GPL-3.0-only"
+
+# No dependencies: a small binary that builds anywhere cargo does (macOS,
+# Linux) and starts in about a millisecond.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
