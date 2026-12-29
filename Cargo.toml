@@ -16,6 +16,11 @@ default-run = "dgx-core"
 name = "dgx-core"
 path = "src/main.rs"
 
+# a countdown from the shell
+[[bin]]
+name = "timer"
+path = "src/bin/timer.rs"
+
 [profile.release]
 opt-level = 3
 lto = true
