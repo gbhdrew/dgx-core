@@ -7,5 +7,6 @@ pub mod doc;
 pub mod lines;
 pub mod planner;
 pub mod sexp;
+pub mod sync;
 pub mod totals;
 pub mod when;
