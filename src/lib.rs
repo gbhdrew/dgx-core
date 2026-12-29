@@ -2,6 +2,7 @@
 //! items and a log, kept in step with each other. See README.md.
 
 pub mod calendar;
+pub mod clear;
 pub mod date;
 pub mod doc;
 pub mod lines;
