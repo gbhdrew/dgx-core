@@ -3,4 +3,6 @@
 
 pub mod date;
 pub mod doc;
+pub mod lines;
 pub mod sexp;
+pub mod totals;
