@@ -895,6 +895,8 @@ local function attach(buf)
   map('n', '<CR>', M.open_at_point, 'dgx: open the link / path / URL here')
   map('n', '<Tab>', M.toggle_fold, 'dgx: cycle this bullet\'s fold')
   map('n', '<S-Tab>', M.cycle_global, 'dgx: cycle every fold')
+  map('n', '<leader>o', function() require('dgx.notes').prefix_hint('o') end,
+      'dgx: list the <leader>o keys')
   map('n', '<leader>ot', M.cycle_todo, 'dgx: cycle [todo] / [wip] / [done]')
   map('n', '<leader>on', M.new_todo, 'dgx: new [todo] after this bullet')
   map('n', 'g[', function() M.next_day(-1) end, 'dgx: the day before')
@@ -933,10 +935,14 @@ function M.setup()
     callback = function(args) attach(args.buf) end,
   })
   -- <leader>jd / <leader>jc, anywhere
+  vim.keymap.set('n', '<leader>j', function() require('dgx.notes').prefix_hint('j') end,
+                 { silent = true, desc = 'planner: list the <leader>j keys' })
   vim.keymap.set('n', '<leader>jd', M.go_to_today, { silent = true, desc = "dgx: today's note" })
   vim.keymap.set('n', '<leader>jc', M.open_calendar, { silent = true, desc = 'dgx: the calendar' })
   -- <leader>sk, anywhere: today's scratch note
   vim.keymap.set('n', '<leader>sk', M.go_to_scratch, { silent = true, desc = "dgx: today's scratch note" })
+  -- <leader>nf and the other note keys, anywhere
+  require('dgx.notes').setup()
 end
 
 return M
