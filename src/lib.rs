@@ -6,6 +6,7 @@ pub mod date;
 pub mod doc;
 pub mod lines;
 pub mod planner;
+pub mod prepare;
 pub mod sexp;
 pub mod sync;
 pub mod totals;
