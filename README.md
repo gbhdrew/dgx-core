@@ -1,9 +1,9 @@
 # dgx-core
 
-A plain-text planner and notes, for the shell and Neovim. Each day has a
-note; items with a date live in a calendar file and get a copy in that day's
-note, and changing either one changes the other. A small Rust program does the
-planner work, with no dependencies.
+A plain-text planner and notes, for the shell and Neovim, loosely based on
+Emacs' org-mode. Each day has a note; items with a date live in a calendar
+file and get a copy in that day's note, and changing either one changes the
+other. A small Rust program does the planner work, with no dependencies.
 
 ## Install
 
