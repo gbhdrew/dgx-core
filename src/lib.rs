@@ -5,6 +5,7 @@ pub mod add;
 pub mod calendar;
 pub mod clear;
 pub mod date;
+pub mod done;
 pub mod doc;
 pub mod lines;
 pub mod list;
